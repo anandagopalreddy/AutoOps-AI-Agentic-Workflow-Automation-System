@@ -1,61 +1,61 @@
-# 🤖 AutoOps: Autonomous Enterprise Workflow AI
+# AutoOps: Autonomous Enterprise Workflow AI
 
-## 🚀 Overview
+## Overview
 
-AutoOps is a **multi-agent autonomous workflow system** designed to execute enterprise processes with minimal human intervention.
-It leverages **agent-based intelligence** to perform task execution, decision-making, monitoring, failure recovery, and audit logging.
+AutoOps is a multi-agent autonomous workflow system designed to execute enterprise processes with minimal human intervention.
+It leverages agent-based intelligence to perform task execution, decision-making, monitoring, failure recovery, and audit logging.
 
-The system is **self-healing**, meaning it can detect failures and automatically recover without manual involvement.
+The system is self-healing, meaning it can detect failures and automatically recover without manual involvement.
 
 ---
 
-## 🎯 Problem Statement
+## Problem Statement
 
 Enterprise workflows often face:
 
-* ❌ Failures due to missing or invalid data
-* ❌ Lack of real-time monitoring
-* ❌ Manual intervention for recovery
-* ❌ High operational costs
+* Failures due to missing or invalid data
+* Lack of real-time monitoring
+* Manual intervention required for recovery
+* Increased operational costs
 
 ---
 
-## 💡 Solution
+## Solution
 
-AutoOps introduces a **multi-agent architecture** where specialized agents collaborate to:
+AutoOps introduces a multi-agent architecture where specialized agents collaborate to:
 
-✅ Execute workflows automatically
-✅ Detect failures in real-time
-✅ Perform self-recovery
-✅ Maintain audit logs in database
-✅ Provide full workflow visibility
+* Execute workflows automatically
+* Detect failures in real-time
+* Perform self-recovery
+* Maintain audit logs in a database
+* Provide full workflow visibility
 
 ---
 
-## 🧠 System Architecture
+## System Architecture
 
-### 🔁 Workflow Pipeline
+### Workflow Pipeline
 
 User Input → Orchestrator → Task Agent → Decision Agent → Monitor Agent → Recovery Agent (if needed) → Audit Logs
 
 ---
 
-### 🤖 Agents in the System
+### Agents in the System
 
-| Agent                 | Role                                               |
-| --------------------- | -------------------------------------------------- |
-| 🧭 Orchestrator Agent | Controls workflow execution and coordinates agents |
-| ⚙️ Task Agent         | Executes workflow steps                            |
-| 🤖 Decision Agent     | Approves or rejects results                        |
-| 📡 Monitor Agent      | Detects failures or anomalies                      |
-| 🔧 Recovery Agent     | Automatically fixes issues                         |
-| 📝 Audit Agent        | Logs all actions in MySQL                          |
+| Agent              | Role                                               |
+| ------------------ | -------------------------------------------------- |
+| Orchestrator Agent | Controls workflow execution and coordinates agents |
+| Task Agent         | Executes workflow steps                            |
+| Decision Agent     | Approves or rejects results                        |
+| Monitor Agent      | Detects failures or anomalies                      |
+| Recovery Agent     | Automatically fixes issues                         |
+| Audit Agent        | Logs all actions in MySQL                          |
 
 ---
 
-## 🔄 Multi-Step Workflow Support
+## Multi-Step Workflow Support
 
-The system supports **multi-step enterprise workflows**.
+The system supports multi-step enterprise workflows.
 
 Example:
 
@@ -65,58 +65,54 @@ Approve invoice
 Validate employee records
 ```
 
-Each step is:
-
-* Executed independently
-* Monitored for failure
-* Recovered automatically if needed
+Each step is executed independently, monitored for failure, and recovered automatically if needed.
 
 ---
 
-## 🔧 Features
+## Features
 
-* ✅ Multi-agent collaboration
-* ✅ Autonomous workflow execution
-* ✅ Failure detection & self-recovery
-* ✅ Real-time monitoring
-* ✅ Persistent audit logging (MySQL)
-* ✅ Multi-step workflow support
-* ✅ Clean Streamlit UI
-
----
-
-## 🏗️ Tech Stack
-
-* **Frontend/UI:** Streamlit
-* **Backend:** Python
-* **Database:** MySQL
-* **ORM:** SQLAlchemy
-* **Environment Config:** python-dotenv
+* Multi-agent collaboration
+* Autonomous workflow execution
+* Failure detection and self-recovery
+* Real-time monitoring
+* Persistent audit logging (MySQL)
+* Multi-step workflow support
+* Streamlit-based user interface
 
 ---
 
-## ⚙️ Installation & Setup
+## Technology Stack
 
-### 1️⃣ Clone Repository
+* Frontend: Streamlit
+* Backend: Python
+* Database: MySQL
+* ORM: SQLAlchemy
+* Environment Configuration: python-dotenv
 
-```bash
+---
+
+## Installation and Setup
+
+### 1. Clone Repository
+
+```
 git clone https://github.com/your-username/autoops-ai.git
 cd autoops-ai
 ```
 
 ---
 
-### 2️⃣ Install Dependencies
+### 2. Install Dependencies
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
 ---
 
-### 3️⃣ Configure Environment Variables
+### 3. Configure Environment Variables
 
-Create `.env` file:
+Create a `.env` file:
 
 ```
 DB_USER=root
@@ -127,38 +123,38 @@ DB_NAME=autoops
 
 ---
 
-### 4️⃣ Setup MySQL Database
+### 4. Setup MySQL Database
 
-```sql
+```
 CREATE DATABASE autoops;
 ```
 
 ---
 
-### 5️⃣ Run Application
+### 5. Run Application
 
-```bash
+```
 streamlit run app.py
 ```
 
 ---
 
-## 🧪 Example Inputs
+## Example Inputs
 
-### ✅ Normal Workflow
+### Normal Workflow
 
 ```
 Approve vendor invoice
 Generate salary report
 ```
 
-### ⚠️ Failure Case
+### Failure Scenario
 
 ```
 Process onboarding with missing documents
 ```
 
-### 🔄 Multi-Step Workflow
+### Multi-Step Workflow
 
 ```
 Process onboarding with missing documents
@@ -168,101 +164,85 @@ Validate employee records
 
 ---
 
-## 📊 Output
+## Output
 
-### ✔ Workflow Result
+### Workflow Results
 
-* Status: Completed / Recovered
-* Step-by-step execution
+* Status: Completed or Recovered
+* Step-by-step execution details
 
-### ✔ Metrics
+### Metrics
 
 * Total steps
-* Success count
-* Recovery count
+* Successful steps
+* Recovered steps
 
-### ✔ Audit Logs
+### Audit Logs
 
-* Stored in MySQL
-* Viewable in UI
-
----
-
-## 🗄️ Database Schema
-
-### Table: `audit_logs`
-
-| Column    | Type     |
-| --------- | -------- |
-| id        | INT (PK) |
-| timestamp | VARCHAR  |
-| event     | TEXT     |
+* Stored in MySQL database
+* Viewable through the application interface
 
 ---
 
-## 🔍 How It Works
+## Database Schema
 
-1. User inputs workflow
-2. Orchestrator splits into steps
-3. Task Agent executes
-4. Decision Agent validates
-5. Monitor detects issues
-6. Recovery Agent fixes failures
-7. Audit logs stored in database
+Table: audit_logs
 
----
-
-## 📈 Impact
-
-* 📉 60% reduction in workflow failures
-* ⚡ 3x faster execution
-* 🧠 70% less manual monitoring
-* 💰 Significant cost savings
+| Column    | Type              |
+| --------- | ----------------- |
+| id        | INT (Primary Key) |
+| timestamp | VARCHAR           |
+| event     | TEXT              |
 
 ---
 
-## 🔐 Reliability
+## System Workflow
+
+1. User inputs workflow steps
+2. Orchestrator decomposes tasks
+3. Task Agent executes each step
+4. Decision Agent validates output
+5. Monitor Agent checks for failures
+6. Recovery Agent resolves issues if detected
+7. Audit Agent logs all activities
+
+---
+
+## Impact
+
+* Reduction in workflow failures
+* Faster execution of business processes
+* Reduced manual monitoring
+* Improved operational efficiency
+* Cost savings through automation
+
+---
+
+## Reliability
 
 The system is designed with:
 
 * Fault tolerance
-* Automatic recovery
-* Persistent logging
+* Automatic recovery mechanisms
+* Persistent logging for traceability
 
 ---
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
-* 🔗 API integrations (payment, email, CRM)
-* 🧠 ML-based decision making
-* 📊 Dashboard analytics
-* ☁️ Cloud deployment
-
----
-
-## 🎥 Demo
-
-Include demo video showing:
-
-* Workflow execution
-* Failure detection
-* Recovery process
-* Audit logs
+* Integration with external APIs (email, payment systems)
+* Machine learning-based decision-making
+* Advanced analytics dashboard
+* Cloud deployment
 
 ---
 
-## 🏆 Key Innovation
+## Author
 
-AutoOps introduces **self-healing enterprise workflows** using multi-agent intelligence, reducing downtime and improving operational efficiency.
-
----
-
-## 👨‍💻 Author
-
-**Ananda Gopal Reddy**
+Ananda Gopal Reddy
 
 ---
 
-## 📜 License
+## License
 
-This project is for academic and hackathon purposes.
+This project is intended for academic and hackathon purposes.
